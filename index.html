@@ -1787,7 +1787,6 @@ html.ld-on .scene .name{animation-play-state:paused}
 @supports (color:oklch(from red l c h)){.scene .name{--pl1:oklch(from var(--paper) calc(.4 + .6*l) .012 240);--pl2:oklch(from var(--paper) calc(.33 + .57*l) .014 240);--pl3:oklch(from var(--paper) calc(.27 + .53*l) .016 240);
   --plh:oklch(from var(--paper) 1 0 0 / calc(.22 + .72*l));--plb:oklch(from var(--paper) calc(.12 + .2*l) .01 240)}
   .scene .name .c{text-shadow:0 2px 0 oklch(from var(--paper) calc(1.3*l - .2) 0 0 / .6)}}
-@media (prefers-reduced-motion:reduce){.scene .name,.scene .name.glint{animation:none}}
 
 /* ---------- work: photo strips hang off a little steel beam ---------- */
 .job .site.hang{position:relative;padding-top:32px;row-gap:36px;overflow:visible}
@@ -4579,7 +4578,7 @@ document.addEventListener('visibilitychange',go);go()})();
   const OT_TOKEN='';/* paste a Chrome origin-trial token for HTML-in-Canvas here to turn the caption bend on for visitors */
   if(OT_TOKEN){const m=document.createElement('meta');m.httpEquiv='origin-trial';m.content=OT_TOKEN;document.head.appendChild(m)}
   const fine=matchMedia('(hover:hover) and (pointer:fine)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
-  const on=!rm.matches;try{localStorage.removeItem('dm-bend')}catch(e){}
+  const on=true;try{localStorage.removeItem('dm-bend')}catch(e){}
   const AMP=.22,FOC=2.2,NX=64,NY=10;
   let ok=null,cv,gl,pr,ib,nI,tI,tH,U={},api=null,ld;
   const VS=`attribute vec2 p;uniform float a,q,nr,amp,f,asp;varying vec2 uv;varying float dep,sl;
@@ -4651,8 +4650,9 @@ float l=1.-.2*max(dep,0.)+.32*sl;c*=clamp(l,.62,1.15);c+=vec3(1.,.95,.8)*pow(cla
   function kick(){if(!raf&&tile){last=performance.now();raf=requestAnimationFrame(frame)}}
   const setPa=(t,e)=>{const r=t.getBoundingClientRect();pa=Math.max(.1,Math.min(.9,(e.clientX-r.left)/r.width))};
   g.querySelectorAll('.bt').forEach(t=>{
-    t.addEventListener('pointerenter',e=>{if(!on||e.pointerType==='touch'||!fine.matches||!init())return;setPa(t,e);if(tile!==t){a=pa;q=qv=0}if(!attach(t))return;hov=true;kick()});
-    t.addEventListener('pointermove',e=>{if(tile!==t)return;setPa(t,e);kick()});
+    const enter=e=>{if(!on||e.pointerType==='touch'||!fine.matches||!init())return;setPa(t,e);if(tile!==t){a=pa;q=qv=0}if(!attach(t))return;hov=true;kick()};
+    t.addEventListener('pointerenter',enter);
+    t.addEventListener('pointermove',e=>{if(tile!==t)return enter(e);setPa(t,e);kick()});
     t.addEventListener('pointerleave',()=>{if(tile!==t)return;hov=false;kick()});
     t.addEventListener('click',()=>{if(tile===t){hov=false;drop()}})});
   addEventListener('hashchange',()=>{hov=false;drop()})})();
@@ -4693,18 +4693,18 @@ float l=1.-.2*max(dep,0.)+.32*sl;c*=clamp(l,.62,1.15);c+=vec3(1.,.95,.8)*pow(cla
         r.tags.forEach(g=>{const tg=Math.atan((r.d+G)*Math.PI/r.L*Math.cos(Math.PI*g.u))*2.6;g.tv+=(-g.w*g.w*(g.th-tg)-2*.07*g.w*g.tv)*h;g.th+=g.tv*h;if(g.th>.11){g.th=.11;g.tv*=-.4}else if(g.th<-.11){g.th=-.11;g.tv*=-.4}})}
       if(Math.abs(r.d)>.04||Math.abs(r.dv)>.4)busy=true;r.tags.forEach(g=>{if(Math.abs(g.tv)>.004)busy=true});draw(r)});
     if(busy)raf=requestAnimationFrame(frame)}
-  const kick=()=>{if(RMq.matches)return;if(!laid)layout();if(!raf){lastT=performance.now();lastY=scrollY;raf=requestAnimationFrame(frame)}};
+  const kick=()=>{if(!laid){layout();lastY=scrollY}if(!raf){lastT=performance.now()-16;lastV=0;raf=requestAnimationFrame(frame)}};
   addEventListener('scroll',kick,{passive:true});
   let lt=0;const relay=()=>{clearTimeout(lt);lt=setTimeout(()=>{layout();lastY=scrollY;lastV=0},60)};
   addEventListener('hashchange',relay);addEventListener('resize',relay);if('ResizeObserver' in window){const ro=new ResizeObserver(relay);sites.forEach(s=>ro.observe(s))}
-  sites.forEach(s=>s.addEventListener('pointermove',e=>{if(RMq.matches||e.pointerType==='touch')return;const el=e.target.closest('.site-ph');if(!el)return;
+  sites.forEach(s=>s.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const el=e.target.closest('.site-ph');if(!el)return;
     for(const r of rows)for(const g of r.tags)if(g.el===el){g.tv+=Math.max(-1.2,Math.min(1.2,(e.movementX||0)*.035));kick();return}}));
   relay()})();
 
 /* ---------- page change: the old page turns into a blueprint sheet, folds in half and drops away.
    Called by the router just before it swaps pages; skipped on first load, for project fly-ins and with reduced motion. ---------- */
 window.__fold=(()=>{const RMq=matchMedia('(prefers-reduced-motion: reduce)');let live=null;const E='cubic-bezier(.62,0,.28,1)';
-  return function(old){if(RMq.matches||!old)return;if(live){live.remove();live=null}
+  return function(old){if(!old)return;if(live){live.remove();live=null}
     const r=old.getBoundingClientRect(),vh=innerHeight;if(r.height<20)return;
     const nav=document.querySelector('.nav'),top=nav?Math.max(0,Math.round(nav.getBoundingClientRect().bottom)):0,H=vh-top,mid=Math.round(H/2);
     const st=document.createElement('div');st.className='fold';st.setAttribute('aria-hidden','true');st.inert=true;st.style.top=top+'px';st.style.height=H+'px';
