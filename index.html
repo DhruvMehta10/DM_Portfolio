@@ -1764,6 +1764,52 @@ body.sc-on .buddy-wrap{opacity:0!important;visibility:hidden;transition:opacity 
 .bt.bendH>.bt-txt{opacity:0}
 .bt-load{position:absolute;left:0;top:0;width:18px;height:30px;z-index:2;pointer-events:none;opacity:0;will-change:transform}
 .bt-load path{fill:var(--comp);stroke:#0b1118;stroke-width:1.5;stroke-linejoin:round}
+/* ---------- hero: name on a brushed-steel builder's plate ---------- */
+@property --lx{syntax:'<length-percentage>';inherits:true;initial-value:28%}
+@property --ly{syntax:'<length-percentage>';inherits:true;initial-value:30%}
+.scene .name{--pl1:#EDF0F2;--pl2:#C9CFD4;--pl3:#A4ACB3;--plh:rgba(255,255,255,.9);--plb:#3C444B;
+  width:fit-content;max-width:100%;margin-inline:auto;position:relative;padding:.17em .46em .12em;border:2.5px solid var(--ink);border-radius:14px;
+  background:
+    radial-gradient(circle at var(--lx) var(--ly),var(--plh),rgba(255,255,255,.18) 150px,transparent 340px),
+    radial-gradient(circle at 38% 34%,#fff 0 14%,#A3ABB2 32%,var(--plb) 62%,transparent 68%) left max(7px,.09em) top max(7px,.09em)/max(9px,.11em) max(9px,.11em) no-repeat,
+    radial-gradient(circle at 38% 34%,#fff 0 14%,#A3ABB2 32%,var(--plb) 62%,transparent 68%) right max(7px,.09em) top max(7px,.09em)/max(9px,.11em) max(9px,.11em) no-repeat,
+    radial-gradient(circle at 38% 34%,#fff 0 14%,#A3ABB2 32%,var(--plb) 62%,transparent 68%) left max(7px,.09em) bottom max(7px,.09em)/max(9px,.11em) max(9px,.11em) no-repeat,
+    radial-gradient(circle at 38% 34%,#fff 0 14%,#A3ABB2 32%,var(--plb) 62%,transparent 68%) right max(7px,.09em) bottom max(7px,.09em)/max(9px,.11em) max(9px,.11em) no-repeat,
+    repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,rgba(0,0,0,.035) 1px 2px,transparent 2px 4px),
+    linear-gradient(180deg,var(--pl1),var(--pl2) 62%,var(--pl3));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.14),5px 5px 0 var(--ink);
+  animation:plate-in .8s cubic-bezier(.2,.8,.2,1) both}
+.scene .name.glint{animation:plate-in .8s cubic-bezier(.2,.8,.2,1) both,glint 9s 1.2s ease-in-out infinite}
+.scene .name .c{text-shadow:0 2px 0 rgba(255,255,255,.7)}
+@keyframes plate-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes glint{0%,100%{--lx:-12%;--ly:20%}50%{--lx:112%;--ly:80%}}
+html.ld-on .scene .name{animation-play-state:paused}
+@supports (color:oklch(from red l c h)){.scene .name{--pl1:oklch(from var(--paper) calc(.4 + .6*l) .012 240);--pl2:oklch(from var(--paper) calc(.33 + .57*l) .014 240);--pl3:oklch(from var(--paper) calc(.27 + .53*l) .016 240);
+  --plh:oklch(from var(--paper) 1 0 0 / calc(.22 + .72*l));--plb:oklch(from var(--paper) calc(.12 + .2*l) .01 240)}
+  .scene .name .c{text-shadow:0 2px 0 oklch(from var(--paper) calc(1.3*l - .2) 0 0 / .6)}}
+@media (prefers-reduced-motion:reduce){.scene .name,.scene .name.glint{animation:none}}
+
+/* ---------- work: photo strips hang off a little steel beam ---------- */
+.job .site.hang{position:relative;padding-top:32px;row-gap:36px;overflow:visible}
+.job .site.hang .site-ph{overflow:visible;transform:none;transform-origin:50% -17px}
+.job .site.hang .site-ph:hover,.job .site.hang .site-ph:focus-visible{transform:scale(1.03)}
+.job .site.hang .site-ph img{display:block;border-radius:11.5px;transform:none!important}
+.job .site.hang .site-ph::before{content:"";position:absolute;left:50%;top:-17px;width:2px;height:16px;margin-left:-1px;background:var(--ink);border-radius:1px;pointer-events:none}
+.job .site.hang .site-ph::after{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-5px;box-sizing:border-box;border-radius:50%;background:var(--comp);border:2px solid var(--ink);pointer-events:none}
+.hb-beam{position:absolute;overflow:visible;pointer-events:none;z-index:1}
+.hb-beam .bm{fill:var(--paper-2);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.hb-beam .fl{fill:none;stroke:var(--ink);stroke-width:1;opacity:.45}
+.hb-beam circle{fill:var(--comp);stroke:var(--ink);stroke-width:1.5}
+
+/* ---------- page change: old page becomes a blueprint sheet, folds in half and drops away ---------- */
+.fold{position:fixed;left:0;right:0;z-index:35;pointer-events:none;perspective:1700px;overflow:hidden}
+.fold-h{position:absolute;left:0;right:0;transform-style:preserve-3d;will-change:transform}
+.fold-h.t{transform-origin:50% 100%}
+.fold-f,.fold-b{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+.fold-b{transform:rotateX(180deg);background:#1C4B9E;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:96px 96px,96px 96px,24px 24px,24px 24px;box-shadow:inset 0 0 0 10px #1C4B9E,inset 0 0 0 12px rgba(255,255,255,.55)}
+.fold-bp{position:absolute;inset:0;opacity:0;background:#1C4B9E;mix-blend-mode:color}
+.fold-bp::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.28) 1px,transparent 1px);background-size:24px 24px;mix-blend-mode:normal}
+.fold-sh{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(5,10,18,.55),rgba(5,10,18,.15))}
 #pg-research{background:var(--band);color:var(--band-fg)}
 .pg-rs{padding-top:clamp(88px,9vw,120px)}.pg-rs .pg-top{margin-bottom:0}
 #pg-research .band>.sec{padding-top:clamp(24px,3.5vw,48px)}
@@ -3382,6 +3428,7 @@ beav:`<svg class="dd-beav" viewBox="0 0 92 62" aria-hidden="true"><g class="bv-u
   const pageFor=r=>pages.querySelector(`.page[data-page="${r.startsWith('projects/')?r:r.split('/')[0]}"]`);
   const jump=y=>window.scrollTo({top:y,behavior:'instant'});
   function show({r,anchor}){let pg=pageFor(r);if(!pg){r='home';pg=pageFor('home')}const from=base,same=pg.classList.contains('cur');
+    if(!same&&from&&!fly&&window.__fold){const o=pages.querySelector('.page.cur');if(o&&o!==pg)try{__fold(o)}catch(_){}}
     if(!same){pages.querySelectorAll('.page.cur').forEach(x=>x.classList.remove('cur'));void pg.offsetWidth;pg.classList.add('cur')}
     base=r;const job=r.startsWith('work/')?+r.split('/')[1]:0;
     if(anchor)anchor.scrollIntoView({behavior:same?'smooth':'instant',block:'start'});
@@ -4609,6 +4656,77 @@ float l=1.-.2*max(dep,0.)+.32*sl;c*=clamp(l,.62,1.15);c+=vec3(1.,.95,.8)*pow(cla
     t.addEventListener('pointerleave',()=>{if(tile!==t)return;hov=false;kick()});
     t.addEventListener('click',()=>{if(tile===t){hov=false;drop()}})});
   addEventListener('hashchange',()=>{hov=false;drop()})})();
+/* ---------- hero nameplate: the light on the steel follows the cursor (or drifts across on its own) ---------- */
+(()=>{const n=document.querySelector('.scene .name');if(!n)return;const fine=matchMedia('(hover:hover) and (pointer:fine)');
+  if(!fine.matches)n.classList.add('glint');let r=null,pend=0,ex=0,ey=0;
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;ex=e.clientX;ey=e.clientY;if(pend)return;pend=requestAnimationFrame(()=>{pend=0;r=n.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    n.classList.remove('glint');const x=Math.max(-.3,Math.min(1.3,(ex-r.left)/r.width)),y=Math.max(-.5,Math.min(1.5,(ey-r.top)/r.height));
+    n.style.setProperty('--lx',(x*100).toFixed(1)+'%');n.style.setProperty('--ly',(y*100).toFixed(1)+'%')})},{passive:true})})();
+
+/* ---------- work page: each photo strip hangs off a little steel I-beam. Scrolling loads the beam (the hung photos have inertia),
+   it sags and springs back, and the photos swing on their hooks with it. Pointing at a photo gives it a nudge. ---------- */
+(()=>{const sites=[...document.querySelectorAll('#experience .job .site')];if(!sites.length)return;
+  const RMq=matchMedia('(prefers-reduced-motion: reduce)'),NS='http://www.w3.org/2000/svg',HK=17,BH=10,G=1.6;
+  const rows=[];let raf=0,lastT=0,lastY=scrollY,lastV=0,laid=false;
+  sites.forEach(s=>s.classList.add('hang'));
+  const sag=(r,u)=>(r.d+G)*Math.sin(Math.PI*u);
+  function layout(){rows.forEach(r=>r.svg.remove());rows.length=0;laid=false;
+    sites.forEach(s=>{if(!s.offsetParent)return;laid=true;const groups=[];
+      s.querySelectorAll(':scope>.site-ph').forEach(el=>{const t=el.offsetTop;let g=groups.find(x=>Math.abs(x.y-t)<4);if(!g){g={y:t,els:[]};groups.push(g)}g.els.push(el)});
+      groups.forEach(({y,els})=>{const x0=Math.min(...els.map(e=>e.offsetLeft))-8,x1=Math.max(...els.map(e=>e.offsetLeft+e.offsetWidth))+8,L=x1-x0;
+        const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','hb-beam');svg.setAttribute('aria-hidden','true');svg.setAttribute('width',L);svg.setAttribute('height',BH+4);
+        svg.style.left=x0+'px';svg.style.top=(y-HK-BH-2)+'px';
+        svg.innerHTML=`<path class="bm"/><path class="fl"/><circle r="2.6"/><circle r="2.6"/>`;s.appendChild(svg);
+        const [bm,fl,c1,c2]=svg.children;
+        rows.push({svg,bm,fl,c1,c2,L,d:0,dv:0,tags:els.map(el=>({el,u:(el.offsetLeft+el.offsetWidth/2-x0)/L,th:0,tv:0,w:2*Math.PI*(1+((el.offsetLeft*7919)%97)/97*.4)}))})})});
+    rows.forEach(draw)}
+  function draw(r){const N=24,top=[],bot=[],ln1=[],ln2=[];
+    for(let i=0;i<=N;i++){const u=i/N,x=(u*r.L).toFixed(1),y=sag(r,u);top.push(x+' '+(1+y).toFixed(2));bot.unshift(x+' '+(1+BH+y).toFixed(2));ln1.push(x+' '+(3.6+y).toFixed(2));ln2.push(x+' '+(BH-1.6+y).toFixed(2))}
+    r.bm.setAttribute('d','M'+top.join('L')+'L'+bot.join('L')+'Z');r.fl.setAttribute('d','M'+ln1.join('L')+'M'+ln2.join('L'));
+    const yc=1+BH/2;r.c1.setAttribute('cx',6);r.c1.setAttribute('cy',yc);r.c2.setAttribute('cx',r.L-6);r.c2.setAttribute('cy',yc);
+    r.tags.forEach(g=>{g.el.style.translate='0 '+sag(r,g.u).toFixed(2)+'px';g.el.style.rotate=g.th.toFixed(4)+'rad'})}
+  function frame(t){raf=0;if(!laid)return;const dt=Math.min(.05,(t-lastT)/1000||.016);lastT=t;
+    const v=(scrollY-lastY)/dt;lastY=scrollY;let A=(v-lastV)/dt;lastV=v;A=Math.max(-40000,Math.min(40000,A));
+    let busy=Math.abs(v)>2;const n=Math.ceil(dt/.006),h=dt/n,wr=2*Math.PI*1.7;
+    rows.forEach(r=>{const b=r.svg.getBoundingClientRect();if(b.bottom<-200||b.top>innerHeight+200){r.d=r.dv=0;return}
+      for(let k=0;k<n;k++){r.dv+=(-wr*wr*r.d-2*.12*wr*r.dv+.05*A)*h;r.d+=r.dv*h;if(r.d>18){r.d=18;r.dv=0}if(r.d<-10){r.d=-10;r.dv=0}
+        r.tags.forEach(g=>{const tg=Math.atan((r.d+G)*Math.PI/r.L*Math.cos(Math.PI*g.u))*2.6;g.tv+=(-g.w*g.w*(g.th-tg)-2*.07*g.w*g.tv)*h;g.th+=g.tv*h;if(g.th>.11){g.th=.11;g.tv*=-.4}else if(g.th<-.11){g.th=-.11;g.tv*=-.4}})}
+      if(Math.abs(r.d)>.04||Math.abs(r.dv)>.4)busy=true;r.tags.forEach(g=>{if(Math.abs(g.tv)>.004)busy=true});draw(r)});
+    if(busy)raf=requestAnimationFrame(frame)}
+  const kick=()=>{if(RMq.matches)return;if(!laid)layout();if(!raf){lastT=performance.now();lastY=scrollY;raf=requestAnimationFrame(frame)}};
+  addEventListener('scroll',kick,{passive:true});
+  let lt=0;const relay=()=>{clearTimeout(lt);lt=setTimeout(()=>{layout();lastY=scrollY;lastV=0},60)};
+  addEventListener('hashchange',relay);addEventListener('resize',relay);if('ResizeObserver' in window){const ro=new ResizeObserver(relay);sites.forEach(s=>ro.observe(s))}
+  sites.forEach(s=>s.addEventListener('pointermove',e=>{if(RMq.matches||e.pointerType==='touch')return;const el=e.target.closest('.site-ph');if(!el)return;
+    for(const r of rows)for(const g of r.tags)if(g.el===el){g.tv+=Math.max(-1.2,Math.min(1.2,(e.movementX||0)*.035));kick();return}}));
+  relay()})();
+
+/* ---------- page change: the old page turns into a blueprint sheet, folds in half and drops away.
+   Called by the router just before it swaps pages; skipped on first load, for project fly-ins and with reduced motion. ---------- */
+window.__fold=(()=>{const RMq=matchMedia('(prefers-reduced-motion: reduce)');let live=null;const E='cubic-bezier(.62,0,.28,1)';
+  return function(old){if(RMq.matches||!old)return;if(live){live.remove();live=null}
+    const r=old.getBoundingClientRect(),vh=innerHeight;if(r.height<20)return;
+    const nav=document.querySelector('.nav'),top=nav?Math.max(0,Math.round(nav.getBoundingClientRect().bottom)):0,H=vh-top,mid=Math.round(H/2);
+    const st=document.createElement('div');st.className='fold';st.setAttribute('aria-hidden','true');st.inert=true;st.style.top=top+'px';st.style.height=H+'px';
+    const STICKY='.exp-side,.pg-side .kv,.sc-stage';const sticky=[...old.querySelectorAll(STICKY)].map(e=>e.getBoundingClientRect().top);
+    const cvs=[...old.querySelectorAll('canvas')];const pairs=[];
+    const half=(y0,h,cls)=>{const hf=document.createElement('div');hf.className='fold-h '+cls;hf.style.top=y0+'px';hf.style.height=h+'px';
+      const f=document.createElement('div');f.className='fold-f';const cl=old.cloneNode(true);cl.classList.remove('cur');
+      cl.style.cssText=`display:block;position:absolute;left:${r.left}px;top:${r.top-top-y0}px;width:${r.width}px;margin:0;animation:none`;
+      cl.querySelectorAll('img[loading="lazy"]').forEach(i=>i.loading='eager');
+      cl.querySelectorAll('canvas').forEach((c,i)=>{const o=cvs[i];if(!o||!o.width)return;try{c.width=o.width;c.height=o.height;c.getContext('2d').drawImage(o,0,0)}catch(_){}});
+      pairs.push(cl);f.appendChild(cl);const bp=document.createElement('i');bp.className='fold-bp';f.appendChild(bp);hf.appendChild(f);
+      let sh=null;if(cls==='t'){const b=document.createElement('div');b.className='fold-b';hf.appendChild(b)}else{sh=document.createElement('i');sh.className='fold-sh';f.appendChild(sh)}
+      return {hf,bp,sh}};
+    const B=half(mid,H-mid,'b'),T=half(0,mid,'t');st.append(B.hf,T.hf);(old.parentNode||document.body).appendChild(st);live=st;
+    pairs.forEach(cl=>cl.querySelectorAll(STICKY).forEach((e,i)=>{if(sticky[i]==null)return;e.style.position='relative';e.style.top='0px';e.style.marginBottom=getComputedStyle(e).marginBottom;
+      const d=sticky[i]-e.getBoundingClientRect().top;e.style.top=d+'px'}));
+    [B.bp,T.bp].forEach(b=>b.animate([{opacity:0},{opacity:.92}],{duration:240,easing:'ease-out',fill:'forwards'}));
+    T.hf.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-180deg)'}],{duration:520,delay:170,easing:E,fill:'forwards'});
+    B.sh.animate([{opacity:0},{opacity:1}],{duration:520,delay:170,easing:E,fill:'forwards'});
+    const out=st.animate([{transform:'none',opacity:1},{transform:`translateY(${Math.round(H*.08)}px) scale(.94)`,opacity:1,offset:.35},{transform:`translateY(${Math.round(H*.55)}px) scale(.7) rotate(-4deg)`,opacity:0}],{duration:460,delay:640,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+    const done=()=>{st.remove();if(live===st)live=null};out.onfinish=done;setTimeout(done,1600)}})();
+
 
 </script>
 </body>
